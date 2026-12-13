@@ -1,0 +1,9 @@
+# Layanan pendukung lokal. MySQL memakai XAMPP.
+name: nutriciku
+services:
+  redis:
+    image: redis:7-alpine
+    ports: ["127.0.0.1:6379:6379"]
+  mailpit:
+    image: axllent/mailpit:latest
+    ports: ["127.0.0.1:1025:1025", "127.0.0.1:8025:8025"]
