@@ -2,14 +2,15 @@
 
 namespace App\Policies;
 
-use App\Enums\Role;
 use App\Models\Subscription;
 use App\Models\User;
 
 class SubscriptionPolicy
 {
+    use AdminBypass;
+
     public function view(User $user, Subscription $subscription): bool
     {
-        return $user->role === Role::Admin || $subscription->user_id === $user->id;
+        return $subscription->user_id === $user->id;
     }
 }

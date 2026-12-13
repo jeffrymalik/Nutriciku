@@ -8,9 +8,11 @@ use App\Models\User;
 
 class DeliveryPolicy
 {
+    use AdminBypass;
+
     public function view(User $user, Delivery $delivery): bool
     {
-        return $user->role === Role::Admin || $delivery->user_id === $user->id;
+        return $delivery->user_id === $user->id;
     }
 
     public function deliver(User $user, Delivery $delivery): bool
